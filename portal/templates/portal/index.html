@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMEED — Emergency Response Network</title>
+  <meta name="description" content="Unified Emergency Management, Evacuation & Displacement — The shared command layer for India's rescue agencies and relief NGOs." />
+  <link rel="icon" href="{% static 'portal/favicon.png' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'portal/styles.css' %}" />
+</head>
+<body>
+
+  <!-- ============================================================
+       Navbar
+       ============================================================ -->
+  <header class="nav" id="navbar">
+    <div class="shell nav__inner">
+      <a href="{% url 'home' %}" class="logo" aria-label="UMEED home">
+        <span class="logo__mark" aria-hidden="true">
+          <img src="{% static 'portal/umeed-mark.png' %}" alt="" width="42" height="40" />
+        </span>
+        <span class="logo__text">
+          <strong>UMEED</strong>
+          <em>Emergency Response Network</em>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#impact" class="nav__link">Dashboard</a>
+        <a href="{% url 'hazard-map-page' %}" class="nav__link">Hazard Map</a>
+        <a href="/api/drid/" class="nav__link">Rescue ID (DRID)</a>
+        <a href="{% url 'resources' %}" class="nav__link">Resources</a>
+        <a href="#involve" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="#contact" class="nav__signin">Sign In</a>
+        <a href="#involve" class="btn btn-dark nav__cta">Sign Up</a>
+        <button class="nav__burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav__drawer" id="drawer">
+      <a href="#impact">Dashboard</a>
+      <a href="{% url 'hazard-map-page' %}">Hazard Map</a>
+      <a href="/api/drid/">Rescue ID (DRID)</a>
+      <a href="{% url 'resources' %}">Resources</a>
+      <a href="#involve">Contact</a>
+      <a href="#involve" class="btn btn-dark">Sign Up</a>
+    </div>
+    <div class="nav__scrim" id="scrim"></div>
+  </header>
+
+  <!-- ============================================================
+       Hero
+       ============================================================ -->
+  <section class="hero" id="top">
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <span class="hero__eyebrow">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 5 5.5v5.2c0 4.4 3 7.6 7 9.3 4-1.7 7-4.9 7-9.3V5.5L12 3Z" />
+            <path d="m9 11.5 2 2 4-4" />
+          </svg>
+          Built for rescue agencies &amp; relief NGOs · India
+        </span>
+
+        <h1 class="hero__wordmark">UMEED</h1>
+
+        <p class="hero__lede">
+          Unified <span class="hero__accent">Emergency</span> Management,
+          Evacuation &amp; Displacement
+        </p>
+
+        <p class="hero__sub">
+          The shared command layer for India&rsquo;s rescue agencies and relief
+          NGOs. One live map, one tasking system, one operational picture when
+          every minute counts.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#involve" class="btn btn-dark">
+            Onboard your agency
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href="#involve" class="btn btn-ghost">Partner as an NGO</a>
+        </div>
+
+        <div class="hero__trust">
+          <span class="hero__trust-live">
+            <span class="hero__pulse"></span> 7 operations live now
+          </span>
+          <span>Coordinating NDRF &middot; SDRF &middot; NDMA &amp; 2,300+ NGOs</span>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <div class="hero__collage">
+          <div class="hero__tile hero__tile--a" role="img" aria-label="Evacuated to safety · Assam" style="background-color:#5b6b73;background-image:url('{% static "portal/hero/flood-family.jpg" %}');background-position:38% 30%;background-size:cover;">
+            <span class="hero__tile-label">Evacuated to safety &middot; Assam</span>
+          </div>
+          <div class="hero__tile hero__tile--b" role="img" aria-label="Fire & rescue on scene" style="background-color:#4a5a3f;background-image:url('{% static "portal/hero/firefighters.jpg" %}');background-position:50% 40%;background-size:cover;">
+            <span class="hero__tile-label">Fire &amp; rescue on scene</span>
+          </div>
+          <div class="hero__tile hero__tile--c" role="img" aria-label="Air lift · Himalayan flood zone" style="background-color:#6a6f74;background-image:url('{% static "portal/hero/heli-rescue.jpg" %}');background-position:50% 40%;background-size:cover;">
+            <span class="hero__tile-label">Air lift &middot; Himalayan flood zone</span>
+          </div>
+        </div>
+        <div class="hero__badge">
+          <strong>24/7</strong>
+          <span>Response desk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============================================================
+       Impact
+       ============================================================ -->
+  <section class="impact" id="impact">
+    <div class="shell">
+      <div class="impact__head reveal">
+        <span class="eyebrow">Real-time impact</span>
+        <h2 class="section-title">Real-Time Impact</h2>
+        <p class="section-serif">
+          Tracking disaster response and saving lives, every second.
+        </p>
+        <p class="impact__note">
+          Live statistics from UMEED&rsquo;s nationwide emergency response network.
+        </p>
+      </div>
+
+      <div class="impact__grid" id="impactGrid">
+        <div class="reveal" style="transition-delay:0ms">
+          <article class="stat">
+            <span class="stat__icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3" />
+                <path d="M15.5 6.2a2.6 2.6 0 0 1 0 5" />
+                <path d="M3.5 20c0-3.2 2.5-5 5.5-5s5.5 1.8 5.5 5" />
+                <path d="M16 15.4c2.4.3 4.5 2 4.5 4.6" />
+              </svg>
+            </span>
+            <div class="stat__num" id="statVictims">—</div>
+            <div class="stat__label">Individuals in the System</div>
+          </article>
+        </div>
+        <div class="reveal" style="transition-delay:90ms">
+          <article class="stat">
+            <span class="stat__icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3c3.6 0 6 2.3 6 5.6 0 3.7-3.7 8.3-6 12.4C9.7 16.9 6 12.3 6 8.6 6 5.3 8.4 3 12 3Z" />
+                <circle cx="12" cy="8.4" r="2.1" />
+              </svg>
+            </span>
+            <div class="stat__num" id="statRegions">—</div>
+            <div class="stat__label">Regions Monitored</div>
+          </article>
+        </div>
+        <div class="reveal" style="transition-delay:180ms">
+          <article class="stat">
+            <span class="stat__icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9.5 12 4l8 5.5" />
+                <path d="M5 9.5h14" />
+                <path d="M6.5 10v7M10 10v7M14 10v7M17.5 10v7" />
+                <path d="M4 20.5h16" />
+              </svg>
+            </span>
+            <div class="stat__num" id="statSupplies">—</div>
+            <div class="stat__label">Supply Items Tracked</div>
+          </article>
+        </div>
+        <div class="reveal" style="transition-delay:270ms">
+          <article class="stat">
+            <span class="stat__icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 13c1.3-1.6 3-1 4 0l2 2" />
+                <path d="M21 13c-1.3-1.6-3-1-4 0l-2 2" />
+                <path d="M9 15c1.4 1.4 4.6 1.4 6 0" />
+                <path d="M8.5 8.5 12 5l3.5 3.5" />
+              </svg>
+            </span>
+            <div class="stat__num" id="statRescueIds">—</div>
+            <div class="stat__label">Rescue IDs (DRID) Issued</div>
+          </article>
+        </div>
+        <div class="reveal" style="transition-delay:360ms">
+          <article class="stat stat--alert">
+            <span class="stat__icon stat__icon--alert">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4c-2.2 0-4 1.9-4 4.3V13H6.5a1 1 0 0 0-.7 1.7L7 16h10l1.2-1.3a1 1 0 0 0-.7-1.7H16V8.3C16 5.9 14.2 4 12 4Z" />
+                <path d="M10 19a2 2 0 0 0 4 0" />
+                <path d="M12 2.5v1.2" />
+              </svg>
+            </span>
+            <div class="stat__num" id="statActiveOps">—</div>
+            <div class="stat__label">Active Disaster Operations</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Live figures pulled directly from the integrated UMEED database — no placeholder numbers.
+    fetch('/api/portal/stats/')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('statVictims').textContent = d.individuals_rescued;
+        document.getElementById('statRegions').textContent = d.regions_monitored;
+        document.getElementById('statSupplies').textContent = d.supply_items_tracked;
+        document.getElementById('statRescueIds').textContent = d.rescue_ids_issued;
+        document.getElementById('statActiveOps').textContent = d.active_operations;
+      })
+      .catch(() => {
+        document.querySelectorAll('#impactGrid .stat__num').forEach(el => el.textContent = 'N/A');
+      });
+  </script>
+
+  <!-- ============================================================
+       How It Works
+       ============================================================ -->
+  <section class="how" id="how">
+    <div class="shell">
+      <div class="how__head reveal">
+        <span class="eyebrow">How UMEED works</span>
+        <h2 class="section-title">From first alert<br />to full recovery</h2>
+        <p class="section-serif how__intro">
+          A single thread runs through every disaster: detection, response and
+          the long road back. UMEED keeps that thread unbroken.
+        </p>
+      </div>
+
+      <ol class="how__track">
+        <li class="how__step reveal" style="transition-delay:0ms">
+          <span class="how__num">01</span>
+          <h3 class="how__title">Report &amp; Detect</h3>
+          <p class="how__text">Citizens, field officers and IMD sensors raise an alert. UMEED geo-tags it and pushes it to the nearest response cell within seconds.</p>
+        </li>
+        <li class="how__step reveal" style="transition-delay:110ms">
+          <span class="how__num">02</span>
+          <h3 class="how__title">Verify &amp; Assign</h3>
+          <p class="how__text">District coordinators confirm severity, then the system auto-assigns NDRF, SDRF and vetted NGOs based on proximity and capacity.</p>
+        </li>
+        <li class="how__step reveal" style="transition-delay:220ms">
+          <span class="how__num">03</span>
+          <h3 class="how__title">Mobilise &amp; Track</h3>
+          <p class="how__text">Teams move with live maps, shelter routing and supply manifests. Every unit is visible on one shared operational picture.</p>
+        </li>
+        <li class="how__step reveal" style="transition-delay:330ms">
+          <span class="how__num">04</span>
+          <h3 class="how__title">Recover &amp; Report</h3>
+          <p class="how__text">Displacement, relief camps and rehabilitation are logged for transparent, auditable recovery long after the headlines fade.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Capabilities
+       ============================================================ -->
+  <section class="caps" id="resources">
+    <div class="shell">
+      <div class="caps__head reveal">
+        <div>
+          <span class="eyebrow">Core capabilities</span>
+          <h2 class="section-title">Everything a response<br />needs, in one place</h2>
+        </div>
+        <p class="section-serif caps__intro">
+          Built with the people who run relief operations, not for a demo but
+          for the worst day a district will ever see.
+        </p>
+      </div>
+
+      <div class="caps__grid">
+        <article class="cap reveal" style="transition-delay:0ms">
+          <span class="cap__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 12 19 6" />
+              <path d="M12 4a8 8 0 1 0 8 8" />
+              <path d="M12 8a4 4 0 1 0 4 4" />
+              <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <h3 class="cap__title">Early Warning Grid</h3>
+          <p class="cap__text">Flood, cyclone, landslide and heatwave feeds from IMD, CWC and ISRO stitched into a single alerting layer.</p>
+        </article>
+        <article class="cap reveal" style="transition-delay:80ms">
+          <span class="cap__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="18" r="2" />
+              <circle cx="18" cy="6" r="2" />
+              <path d="M8 18h6a3 3 0 0 0 0-6H10a3 3 0 0 1 0-6h6" />
+            </svg>
+          </span>
+          <h3 class="cap__title">Evacuation Routing</h3>
+          <p class="cap__text">Live safe-route guidance to the nearest shelter, accounting for blocked roads and rising water levels.</p>
+        </article>
+        <article class="cap reveal" style="transition-delay:160ms">
+          <span class="cap__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4 4 20h16L12 4Z" />
+              <path d="M12 4v16" />
+              <path d="M12 20 8 12" />
+              <path d="M12 20l4-8" />
+            </svg>
+          </span>
+          <h3 class="cap__title">Relief Camp Registry</h3>
+          <p class="cap__text">Capacity, medical cover and ration stock for every camp, so no family is turned away at the gate.</p>
+        </article>
+        <article class="cap reveal" style="transition-delay:240ms">
+          <span class="cap__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="8" r="3" />
+              <path d="M15.5 6.2a2.6 2.6 0 0 1 0 5" />
+              <path d="M3.5 20c0-3.2 2.5-5 5.5-5s5.5 1.8 5.5 5" />
+              <path d="M16 15.4c2.4.3 4.5 2 4.5 4.6" />
+            </svg>
+          </span>
+          <h3 class="cap__title">Family Reunification</h3>
+          <p class="cap__text">A verified missing-and-found registry that reconnects displaced families across camps and states.</p>
+        </article>
+        <article class="cap reveal" style="transition-delay:320ms">
+          <span class="cap__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7h11v8H3z" />
+              <path d="M14 10h4l3 3v2h-7z" />
+              <circle cx="7" cy="17.5" r="1.6" />
+              <circle cx="17" cy="17.5" r="1.6" />
+            </svg>
+          </span>
+          <h3 class="cap__title">Supply Chain Tracking</h3>
+          <p class="cap__text">Track relief material from warehouse to last mile with tamper-proof manifests and delivery proof.</p>
+        </article>
+        <article class="cap reveal" style="transition-delay:400ms">
+          <span class="cap__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 5 5.5v5.2c0 4.4 3 7.6 7 9.3 4-1.7 7-4.9 7-9.3V5.5L12 3Z" />
+              <path d="m9 11.5 2 2 4-4" />
+            </svg>
+          </span>
+          <h3 class="cap__title">Agency Coordination</h3>
+          <p class="cap__text">One shared operational picture for NDRF, SDRF, district admin and NGOs, with no more parallel silos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Live Operations
+       ============================================================ -->
+  <section class="ops" id="agencies">
+    <div class="shell ops__grid">
+      <div class="ops__copy reveal">
+        <span class="eyebrow eyebrow--light">On the ground now</span>
+        <h2 class="section-title ops__title">One shared operational picture</h2>
+        <p class="ops__lede">
+          Every agency sees the same map, the same tasking and the same live
+          status. No parallel spreadsheets. No lost hours. When a district
+          escalates, the nearest capable team is already moving.
+        </p>
+
+        <div class="ops__mini">
+          <div>
+            <strong>4.2 min</strong>
+            <span>median alert-to-assignment</span>
+          </div>
+          <div>
+            <strong>128</strong>
+            <span>relief camps synced</span>
+          </div>
+        </div>
+
+        <a href="#involve" class="btn btn-gold">
+          Open the dashboard
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="ops__panel reveal">
+        <div class="ops__panel-top">
+          <span class="ops__live"><span class="ops__live-dot"></span> Live feed</span>
+          <span class="ops__clock">Updated just now</span>
+        </div>
+        <ul class="ops__list">
+          <li class="op">
+            <span class="op__status op__status--active">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21c4-4.5 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 3 6.5 7 11Z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg>
+            </span>
+            <div class="op__body">
+              <div class="op__row">
+                <strong>Majuli, Assam</strong>
+                <span class="op__badge op__badge--active">active</span>
+              </div>
+              <span class="op__type">Flood Evacuation · 6 teams</span>
+              <div class="op__bar"><span class="op__bar-fill" style="width:72%"></span></div>
+            </div>
+          </li>
+          <li class="op">
+            <span class="op__status op__status--active">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21c4-4.5 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 3 6.5 7 11Z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg>
+            </span>
+            <div class="op__body">
+              <div class="op__row">
+                <strong>Joshimath, Uttarakhand</strong>
+                <span class="op__badge op__badge--active">active</span>
+              </div>
+              <span class="op__type">Landslide Relief · 4 teams</span>
+              <div class="op__bar"><span class="op__bar-fill" style="width:45%"></span></div>
+            </div>
+          </li>
+          <li class="op">
+            <span class="op__status op__status--standby">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21c4-4.5 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 3 6.5 7 11Z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg>
+            </span>
+            <div class="op__body">
+              <div class="op__row">
+                <strong>Puri, Odisha</strong>
+                <span class="op__badge op__badge--standby">standby</span>
+              </div>
+              <span class="op__type">Cyclone Standby · 3 teams</span>
+              <div class="op__bar"><span class="op__bar-fill" style="width:20%"></span></div>
+            </div>
+          </li>
+          <li class="op">
+            <span class="op__status op__status--active">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21c4-4.5 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 3 6.5 7 11Z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg>
+            </span>
+            <div class="op__body">
+              <div class="op__row">
+                <strong>Kutch, Gujarat</strong>
+                <span class="op__badge op__badge--active">active</span>
+              </div>
+              <span class="op__type">Heatwave Response · 2 teams</span>
+              <div class="op__bar"><span class="op__bar-fill" style="width:58%"></span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Partners
+       ============================================================ -->
+  <section class="partners" aria-label="Partner agencies and organisations">
+    <div class="shell">
+      <p class="partners__label">
+        Coordinating 12+ agencies, relief bodies and NGOs across India
+      </p>
+    </div>
+    <div class="partners__viewport">
+      <div class="partners__track">
+        <span class="partners__item">NDRF</span>
+        <span class="partners__item">SDRF</span>
+        <span class="partners__item">IMD</span>
+        <span class="partners__item">ISRO</span>
+        <span class="partners__item">NDMA</span>
+        <span class="partners__item">Indian Red Cross</span>
+        <span class="partners__item">CWC</span>
+        <span class="partners__item">Goonj</span>
+        <span class="partners__item">SEEDS India</span>
+        <span class="partners__item">Doctors For You</span>
+        <span class="partners__item">HAM Radio Corps</span>
+        <span class="partners__item">Sphere India</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Get Involved
+       ============================================================ -->
+  <section class="involve" id="involve">
+    <div class="shell">
+      <div class="involve__head reveal">
+        <span class="eyebrow">Get involved</span>
+        <h2 class="section-title">Three ways to<br />stand with UMEED</h2>
+        <p class="section-serif involve__intro">
+          Disasters are met by people, not platforms. Choose how you show up.
+        </p>
+      </div>
+
+      <div class="involve__grid">
+        <article class="involve__card involve__card--teal reveal" style="transition-delay:0ms">
+          <span class="involve__icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 8.5c1-1.6 4-1.2 4 1 0 1.7-2.4 3.2-4 4.2-1.6-1-4-2.5-4-4.2 0-2.2 3-2.6 4-1Z" />
+              <path d="M4 15c1.3-1.2 3-.7 4 .3l1.8 1.7c1 1 2.8 1 3.8 0L18 14" />
+              <path d="M4 15v5" />
+            </svg>
+          </span>
+          <span class="involve__tag">Volunteer</span>
+          <h3 class="involve__title">Join the response corps</h3>
+          <p class="involve__text">Trained and untrained volunteers alike. Get matched to tasks near you, from packing kits to camp coordination.</p>
+          <a href="#contact" class="involve__cta">
+            Become a volunteer
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </article>
+        <article class="involve__card involve__card--ink reveal" style="transition-delay:100ms">
+          <span class="involve__icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 21V6l7-3 7 3v15" />
+              <path d="M9 9h.01M12 9h.01M15 9h.01M9 13h.01M12 13h.01M15 13h.01" />
+              <path d="M10 21v-3.5a2 2 0 0 1 4 0V21" />
+            </svg>
+          </span>
+          <span class="involve__tag">For Agencies</span>
+          <h3 class="involve__title">Onboard your team</h3>
+          <p class="involve__text">Government bodies and NGOs get a verified dashboard, live tasking and a shared map with every other responder.</p>
+          <a href="#contact" class="involve__cta">
+            Register an agency
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </article>
+        <article class="involve__card involve__card--gold reveal" style="transition-delay:200ms">
+          <span class="involve__icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11h16v9H4z" />
+              <path d="M4 8h16v3H4z" />
+              <path d="M12 8v12" />
+              <path d="M12 8C10.5 4.5 6.5 5.5 8 8M12 8c1.5-3.5 5.5-2.5 4 0" />
+            </svg>
+          </span>
+          <span class="involve__tag">Support</span>
+          <h3 class="involve__title">Fund the frontline</h3>
+          <p class="involve__text">Every rupee is traced to a camp, a kit or a rescue. Transparent ledgers, no middle layer, receipts within minutes.</p>
+          <a href="#contact" class="involve__cta">
+            Contribute
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="footer" id="contact">
+    <div class="helpline">
+      <div class="shell helpline__inner">
+        <div class="helpline__left">
+          <span class="helpline__pulse">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4c-2.2 0-4 1.9-4 4.3V13H6.5a1 1 0 0 0-.7 1.7L7 16h10l1.2-1.3a1 1 0 0 0-.7-1.7H16V8.3C16 5.9 14.2 4 12 4Z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+              <path d="M12 2.5v1.2" />
+            </svg>
+          </span>
+          <div>
+            <strong>In an emergency, don&rsquo;t wait for a website.</strong>
+            <span>Call the national disaster helpline: free, 24&times;7, in every state.</span>
+          </div>
+        </div>
+        <div class="helpline__nums">
+          <a href="tel:112" class="helpline__num">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h3l1.5 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 6.2 2 2 0 0 1 6 4Z" />
+            </svg>
+            112
+          </a>
+          <a href="tel:1078" class="helpline__num helpline__num--ghost">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h3l1.5 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 6.2 2 2 0 0 1 6 4Z" />
+            </svg>
+            1078 &middot; NDMA
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell footer__main">
+      <div class="footer__brand">
+        <a href="#top" class="logo" aria-label="UMEED home">
+          <span class="logo__mark" aria-hidden="true">
+            <img src="{% static 'portal/umeed-mark.png' %}" alt="" width="42" height="40" />
+          </span>
+          <span class="logo__text">
+            <strong>UMEED</strong>
+            <em>Emergency Response Network</em>
+          </span>
+        </a>
+        <p class="footer__blurb">
+          UMEED is a coordination layer for India&rsquo;s disaster response, built
+          so that agencies, NGOs and citizens move as one when minutes matter.
+        </p>
+        <div class="footer__contact">
+          <a href="mailto:response@umeed.org.in">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            response@umeed.org.in
+          </a>
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21c4-4.5 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 3 6.5 7 11Z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+            New Delhi &middot; Guwahati &middot; Bhubaneswar
+          </span>
+        </div>
+      </div>
+
+      <nav class="footer__cols" aria-label="Footer">
+        <div class="footer__col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#top">Live Dashboard</a></li>
+            <li><a href="#top">Early Warning</a></li>
+            <li><a href="#top">Evacuation Routing</a></li>
+            <li><a href="#top">Relief Camps</a></li>
+            <li><a href="#top">Family Reunification</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Network</h4>
+          <ul>
+            <li><a href="#top">For Agencies</a></li>
+            <li><a href="#top">For NGOs</a></li>
+            <li><a href="#top">Volunteer Corps</a></li>
+            <li><a href="#top">Partner With Us</a></li>
+            <li><a href="#top">API &amp; Data</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#top">Our Mission</a></li>
+            <li><a href="#top">Field Stories</a></li>
+            <li><a href="#top">Transparency</a></li>
+            <li><a href="#top">Careers</a></li>
+            <li><a href="#top">Press Kit</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="shell footer__bar">
+      <p>&copy; <span id="footerYear">2026</span> UMEED Emergency Response Network. A not-for-profit initiative.</p>
+      <div class="footer__legal">
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+        <a href="#top">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- to-top button -->
+  <button class="to-top" id="toTopBtn" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(-90deg)">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </button>
+
+  <script src="{% static 'portal/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Inventory — UMEED</title>
+  <meta name="description" content="Track, allocate and replenish relief supplies across all warehouses." />
+  <link rel="icon" href="{% static 'portal/favicon.png' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'portal/styles.css' %}" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="nav" id="navbar">
+    <div class="shell nav__inner">
+      <a href="{% url 'home' %}" class="logo" aria-label="UMEED home">
+        <span class="logo__mark" aria-hidden="true">
+          <img src="{% static 'portal/umeed-mark.png' %}" alt="" width="42" height="40" />
+        </span>
+        <span class="logo__text">
+          <strong>UMEED</strong>
+          <em>Emergency Response Network</em>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="{% url 'home' %}" class="nav__link">Dashboard</a>
+        <a href="{% url 'resources' %}" class="nav__link nav__link--active">Resources</a>
+        <a href="{% url 'home' %}#involve" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="{% url 'home' %}#contact" class="nav__signin">Sign In</a>
+        <a href="{% url 'home' %}#involve" class="btn btn-dark nav__cta">Sign Up</a>
+        <button class="nav__burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav__drawer" id="drawer">
+      <a href="{% url 'home' %}">Dashboard</a>
+      <a href="{% url 'resources' %}">Resources</a>
+      <a href="{% url 'home' %}#involve">Contact</a>
+      <a href="{% url 'home' %}#involve" class="btn btn-dark">Sign Up</a>
+    </div>
+    <div class="nav__scrim" id="scrim"></div>
+  </header>
+
+  <!-- Supply Management Page -->
+  <section class="supply-page" id="supplyApp">
+    <div class="shell">
+
+      <!-- Header -->
+      <div class="supply-header">
+        <div>
+          <span class="eyebrow">Resource Management</span>
+          <h1 class="supply-header__title">Supply Inventory</h1>
+          <p class="supply-header__sub">
+            Track, allocate and replenish relief supplies across all warehouses.
+          </p>
+        </div>
+        <a href="{% url 'home' %}" class="btn btn-ghost supply-back">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+          Dashboard
+        </a>
+      </div>
+
+      <!-- Summary Cards (populated by JS) -->
+      <div class="supply-summary" id="supplySummary"></div>
+
+      <!-- Controls -->
+      <div class="supply-controls">
+        <div class="supply-controls__filters">
+          <div class="supply-filter-group">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16" />
+              <path d="M6 12h12" />
+              <path d="M9 18h6" />
+            </svg>
+            <select class="supply-select" id="categoryFilter">
+              <option value="all">All Categories</option>
+              <option value="food">Food</option>
+              <option value="water">Water</option>
+              <option value="medical">Medical</option>
+              <option value="shelter">Shelter</option>
+              <option value="equipment">Equipment</option>
+            </select>
+          </div>
+          <select class="supply-select" id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="available">Available</option>
+            <option value="low">Low Stock</option>
+            <option value="critical">Critical</option>
+          </select>
+          <div class="supply-search">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4" />
+            </svg>
+            <input class="supply-search__input" type="text" id="searchInput" placeholder="Search items…" />
+          </div>
+        </div>
+        <button class="btn btn-dark supply-add-btn" id="addSupplyBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5v14" />
+          </svg>
+          Add Supply
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="supply-table-wrap">
+        <table class="supply-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Quantity</th>
+              <th>Min. Stock</th>
+              <th>Status</th>
+              <th>Location</th>
+              <th>Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="supplyTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Resource Allocation -->
+      <div class="supply-allocation">
+        <h2 class="supply-allocation__title">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7h11v8H3z" />
+            <path d="M14 10h4l3 3v2h-7z" />
+            <circle cx="7" cy="17.5" r="1.6" />
+            <circle cx="17" cy="17.5" r="1.6" />
+          </svg>
+          Resource Allocation by Category
+        </h2>
+        <div class="supply-allocation__grid" id="allocationGrid"></div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Modal -->
+    <div class="supply-modal-scrim hidden" id="supplyModal">
+      <div class="supply-modal">
+        <div class="supply-modal__head">
+          <h3 id="modalTitle">Add New Supply</h3>
+          <button class="supply-modal__close" id="modalCloseBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <form class="supply-form" id="supplyForm">
+          <label class="supply-form__field">
+            <span>Item Name</span>
+            <input name="name" id="formName" required placeholder="e.g. Bottled Water (1L)" />
+          </label>
+          <div class="supply-form__row">
+            <label class="supply-form__field">
+              <span>Category</span>
+              <select name="category" id="formCategory">
+                <option value="food">Food</option>
+                <option value="water">Water</option>
+                <option value="medical">Medical</option>
+                <option value="shelter">Shelter</option>
+                <option value="equipment">Equipment</option>
+              </select>
+            </label>
+            <label class="supply-form__field">
+              <span>Unit</span>
+              <input name="unit" id="formUnit" required placeholder="e.g. boxes, kits" />
+            </label>
+          </div>
+          <div class="supply-form__row">
+            <label class="supply-form__field">
+              <span>Quantity</span>
+              <input name="quantity" type="number" min="0" id="formQuantity" required />
+            </label>
+            <label class="supply-form__field">
+              <span>Min. Stock Threshold</span>
+              <input name="minStock" type="number" min="0" id="formMinStock" required />
+            </label>
+          </div>
+          <label class="supply-form__field">
+            <span>Warehouse Location</span>
+            <input name="location" id="formLocation" required placeholder="e.g. Guwahati WH-A" />
+          </label>
+          <div class="supply-form__actions">
+            <button type="button" class="btn btn-ghost" id="modalCancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-dark" id="modalSubmitBtn">Add Item</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="helpline">
+      <div class="shell helpline__inner">
+        <div class="helpline__left">
+          <span class="helpline__pulse">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4c-2.2 0-4 1.9-4 4.3V13H6.5a1 1 0 0 0-.7 1.7L7 16h10l1.2-1.3a1 1 0 0 0-.7-1.7H16V8.3C16 5.9 14.2 4 12 4Z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+              <path d="M12 2.5v1.2" />
+            </svg>
+          </span>
+          <div>
+            <strong>In an emergency, don&rsquo;t wait for a website.</strong>
+            <span>Call the national disaster helpline: free, 24&times;7, in every state.</span>
+          </div>
+        </div>
+        <div class="helpline__nums">
+          <a href="tel:112" class="helpline__num">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h3l1.5 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 6.2 2 2 0 0 1 6 4Z" />
+            </svg>
+            112
+          </a>
+          <a href="tel:1078" class="helpline__num helpline__num--ghost">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h3l1.5 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 6.2 2 2 0 0 1 6 4Z" />
+            </svg>
+            1078 &middot; NDMA
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell footer__main">
+      <div class="footer__brand">
+        <a href="{% url 'home' %}" class="logo" aria-label="UMEED home">
+          <span class="logo__mark" aria-hidden="true">
+            <img src="{% static 'portal/umeed-mark.png' %}" alt="" width="42" height="40" />
+          </span>
+          <span class="logo__text">
+            <strong>UMEED</strong>
+            <em>Emergency Response Network</em>
+          </span>
+        </a>
+        <p class="footer__blurb">
+          UMEED is a coordination layer for India&rsquo;s disaster response, built
+          so that agencies, NGOs and citizens move as one when minutes matter.
+        </p>
+        <div class="footer__contact">
+          <a href="mailto:response@umeed.org.in">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            response@umeed.org.in
+          </a>
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21c4-4.5 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 3 6.5 7 11Z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+            New Delhi &middot; Guwahati &middot; Bhubaneswar
+          </span>
+        </div>
+      </div>
+
+      <nav class="footer__cols" aria-label="Footer">
+        <div class="footer__col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#top">Live Dashboard</a></li>
+            <li><a href="#top">Early Warning</a></li>
+            <li><a href="#top">Evacuation Routing</a></li>
+            <li><a href="#top">Relief Camps</a></li>
+            <li><a href="#top">Family Reunification</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Network</h4>
+          <ul>
+            <li><a href="#top">For Agencies</a></li>
+            <li><a href="#top">For NGOs</a></li>
+            <li><a href="#top">Volunteer Corps</a></li>
+            <li><a href="#top">Partner With Us</a></li>
+            <li><a href="#top">API &amp; Data</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#top">Our Mission</a></li>
+            <li><a href="#top">Field Stories</a></li>
+            <li><a href="#top">Transparency</a></li>
+            <li><a href="#top">Careers</a></li>
+            <li><a href="#top">Press Kit</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="shell footer__bar">
+      <p>&copy; <span id="footerYear">2026</span> UMEED Emergency Response Network. A not-for-profit initiative.</p>
+      <div class="footer__legal">
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+        <a href="#top">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- to-top button -->
+  <button class="to-top" id="toTopBtn" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(-90deg)">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </button>
+
+  <script src="{% static 'portal/supply-management.js' %}"></script>
+</body>
+</html>

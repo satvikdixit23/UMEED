@@ -1,0 +1,249 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UMEED Disaster Rescue ID generation" />
+  <title>UMEED | DRID Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="{% static 'rescue/drid.css' %}" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#" aria-label="UMEED">
+      <span class="brand-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+      <span>UMEED<small>DISASTER MANAGEMENT SYSTEM</small></span>
+    </a>
+    <div class="nav-tools">
+      <div class="clock-wrap">
+        <span id="currentDate"></span>
+        <strong id="liveClock"></strong>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="rescue" class="rescue-section">
+      <div class="container">
+        <div class="generator-heading">
+          <p class="section-tag">SECURE DISASTER REGISTRATION</p>
+          <h2>DISASTER RESCUE ID (DRID) GENERATION</h2>
+          <p>Register rescued-person information and generate a unique Disaster Rescue ID.</p>
+        </div>
+
+        <div class="generator-layout">
+          <form id="rescueForm" class="form-card" novalidate>
+            <div class="form-header">
+              <span><i class="fa-solid fa-clipboard-user"></i></span>
+              <div>
+                <h3>Register rescued person</h3>
+                <p>Fields marked <b>*</b> are required.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <label class="field wide">
+                <span class="field-label"><i class="fa-solid fa-user"></i> Full Name <b>*</b></span>
+                <input id="fullName" type="text" placeholder="Enter full name" />
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-cake-candles"></i> Age <b>*</b></span>
+                <input id="age" type="number" min="1" max="120" placeholder="Enter age" />
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-venus-mars"></i> Gender <b>*</b></span>
+                <select id="gender">
+                  <option value="">Select gender</option>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-mobile-screen-button"></i> Phone Number <b>*</b></span>
+                <input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number" />
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-envelope"></i> Email <b>*</b></span>
+                <input id="email" type="email" placeholder="name@example.com" />
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-droplet"></i> Blood Group <b>*</b></span>
+                <select id="bloodGroup">
+                  <option value="">Select group</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option>
+                  <option>O+</option><option>O-</option>
+                </select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-house-tsunami"></i> Disaster Type <b>*</b></span>
+                <select id="disaster">
+                  <option value="">Select type</option>
+                  <option value="Flood">Flood</option>
+                  <option value="Earthquake">Earthquake</option>
+                  <option value="Cyclone">Cyclone</option>
+                  <option value="Fire">Fire</option>
+                  <option value="Landslide">Landslide</option>
+                  <option value="Tsunami">Tsunami</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-map"></i> State <b>*</b></span>
+                <select id="state"><option value="">Select state / UT</option></select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-map-location-dot"></i> District <b>*</b></span>
+                <select id="district" disabled><option value="">Select state first</option></select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-city"></i> City <b>*</b></span>
+                <select id="city" disabled><option value="">Select district first</option></select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-signal"></i> Rescue Priority <b>*</b></span>
+                <select id="priority">
+                  <option value="">Select priority</option>
+                  <option>Critical</option>
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-list-check"></i> Rescue Status <b>*</b></span>
+                <select id="status">
+                  <option value="">Select status</option>
+                  <option>Pending</option>
+                  <option>Rescue Requested</option>
+                  <option>Rescue In Progress</option>
+                  <option>Rescued</option>
+                  <option>Safe</option>
+                </select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-notes-medical"></i> Medical Condition <b>*</b></span>
+                <select id="medical">
+                  <option value="">Select condition</option>
+                  <option>Immediate medical attention</option>
+                  <option>Injured but stable</option>
+                  <option>Medication required</option>
+                  <option>No known medical concern</option>
+                </select>
+                <small class="error"></small>
+              </label>
+
+              <label class="field">
+                <span class="field-label"><i class="fa-solid fa-people-roof"></i> Family Members <b>*</b></span>
+                <input id="family" type="number" min="0" placeholder="Number excluding you" />
+                <small class="error"></small>
+              </label>
+
+              <label class="field wide">
+                <span class="field-label"><i class="fa-solid fa-phone-volume"></i> Emergency Contact <b>*</b></span>
+                <input id="emergencyContact" inputmode="numeric" maxlength="10" placeholder="10-digit emergency contact" />
+                <small class="error"></small>
+              </label>
+            </div>
+
+            <button type="submit" class="button button-primary generate ripple">
+              <i class="fa-solid fa-shield-heart"></i> Generate DRID
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <aside class="result-column">
+            <div id="resultEmpty" class="empty-card">
+              <span class="empty-icon"><i class="fa-solid fa-fingerprint"></i></span>
+              <h3>Ready to create a rescue ID</h3>
+              <p>Your professionally formatted registration card will appear here after submission.</p>
+              <code>FLD-KNP-20260809-0001</code>
+            </div>
+
+            <article id="resultCard" class="rescue-card hidden">
+              <div class="slip-head">
+                <div>
+                  <span>UMEED</span>
+                  <small>DISASTER MANAGEMENT SYSTEM</small>
+                </div>
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+
+              <div class="slip-id">
+                <small>DISASTER RESCUE ID (DRID)</small>
+                <h3 id="resultId">---</h3>
+                <span id="priorityBadge" class="priority-badge">---</span>
+              </div>
+
+              <div id="resultDetails" class="slip-details"></div>
+
+              <div class="slip-actions">
+                <button id="copyBtn"><i class="fa-regular fa-copy"></i> Copy DRID</button>
+                <button id="printBtn"><i class="fa-solid fa-print"></i> Print DRID Slip</button>
+                <button id="downloadBtn"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                <button id="resetBtn" class="reset"><i class="fa-solid fa-arrow-rotate-left"></i> Reset Form</button>
+              </div>
+            </article>
+
+            <div class="search-card">
+              <div class="search-title">
+                <span><i class="fa-solid fa-magnifying-glass"></i></span>
+                <div>
+                  <h3>Search DRID</h3>
+                  <p>Search records stored permanently in SQLite.</p>
+                </div>
+              </div>
+
+              <div class="search-input">
+                <input id="searchId" placeholder="e.g. FLD-KNP-20260731-0001" />
+                <button id="searchBtn" aria-label="Search DRID">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+
+              <small id="searchMessage"></small>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{% static 'rescue/drid.js' %}"></script>
+</body>
+</html>

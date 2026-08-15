@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Disaster Hazard Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="{% static 'hazard_map/css/map.css' %}">
+</head>
+<body>
+
+<div id="map"></div>
+
+<div id="controls">
+  <label for="hazardSelect"><strong>Hazard Layer</strong></label><br>
+  <select id="hazardSelect">
+    <option value="">Combined (worst of all)</option>
+    <option value="earthquake">Earthquake</option>
+    <option value="wind">Wind</option>
+    <option value="rain">Rain</option>
+  </select>
+</div>
+
+<div id="legend">
+  <div><span class="legend-dot" style="background:#2ecc71;"></span>Green — Low risk</div>
+  <div><span class="legend-dot" style="background:#3498db;"></span>Blue — Moderate risk</div>
+  <div><span class="legend-dot" style="background:#e74c3c;"></span>Red — High risk</div>
+  <div style="margin-top:6px;">Dot size = estimated population</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'hazard_map/js/map.js' %}"></script>
+
+</body>
+</html>
