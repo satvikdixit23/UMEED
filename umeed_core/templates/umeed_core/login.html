@@ -1,0 +1,106 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In — UMEED</title>
+
+    <link rel="stylesheet" href="{% static 'portal/styles.css' %}">
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <!-- Logo -->
+            <div class="login-logo">
+                <img
+                    src="{% static 'portal/umeed-mark.png' %}"
+                    alt="UMEED"
+                >
+
+                <div>
+                    <strong>UMEED</strong>
+                    <span>Emergency Response Network</span>
+                </div>
+            </div>
+
+
+            <!-- Heading -->
+            <div class="login-heading">
+                <h1>Welcome back</h1>
+
+                <p>
+                    Sign in to access the UMEED emergency response network.
+                </p>
+            </div>
+
+
+            <!-- Login Form -->
+            <form method="POST" class="login-form">
+
+                {% csrf_token %}
+
+                {% if error %}
+                    <div class="login-error">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+
+            <!-- Signup -->
+            <p class="login-signup">
+                Don't have an account?
+                <a href="{% url 'signup' %}">Create an account</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

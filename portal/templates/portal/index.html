@@ -38,8 +38,40 @@
       </nav>
 
       <div class="nav__actions">
-        <a href="#contact" class="nav__signin">Sign In</a>
-        <a href="#involve" class="btn btn-dark nav__cta">Sign Up</a>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'profile' %}"
+        class="nav__welcome"
+         >
+    Welcome, {{ user.profile.full_name }}
+        </a>
+
+        <a href="{% url 'logout' %}" class="btn btn-dark nav__cta">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'login' %}" class="nav__signin">
+            Sign In
+        </a>
+
+        <a href="{% url 'signup' %}" class="btn btn-dark nav__cta">
+            Sign Up
+        </a>
+
+    {% endif %}
+
+    <button class="nav__burger" id="burgerBtn"
+            aria-label="Open menu"
+            aria-expanded="false">
+
+        <!-- keep your existing SVG here -->
+
+    </button>
+
+    </div>
         <button class="nav__burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />

@@ -1,16 +1,20 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import JsonResponse
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
 
 from victims.models import Victim
 from rescue.models import RescueRecord
 from hazard_map.models import Region, DisasterEvent as HazardDisasterEvent
 from supply_api.models import Supply
+from django.contrib.auth.decorators import login_required
 
 
 def home(request):
     return render(request, "portal/index.html")
 
 
+@login_required
 def supplies_page(request):
     return render(request, "portal/supplies.html")
 
@@ -36,3 +40,4 @@ def stats_view(request):
         "supply_items_tracked": supply_items,
         "critical_supplies": critical_supplies,
     })
+

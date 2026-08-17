@@ -217,7 +217,7 @@ ul { list-style: none; padding: 0; }
   margin-top: 3px;
 }
 
-.nav__links { display: flex; gap: clamp(1rem, 2.4vw, 2.1rem); }
+.nav__links { display: flex; gap: clamp(1rem, 2.4vw, 2.1rem);align-items: center; }
 .nav__link {
   position: relative;
   font-weight: 600;
@@ -831,23 +831,18 @@ ul { list-style: none; padding: 0; }
 .supply-header__title {
   font-family: var(--f-display);
   font-weight: 900;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: clamp(40px, 3vw, 48px);
   letter-spacing: -0.01em;
-  line-height: 1.02;
+  line-height: 1;
   color: var(--ink);
   text-transform: uppercase;
-  margin-top: 0.35rem;
+  margin-bottom: 10px;
 }
 .supply-header__sub {
   margin-top: 0.4rem;
   color: var(--text-mut);
   font-size: 1rem;
   max-width: 48ch;
-}
-.supply-back {
-  flex-shrink: 0;
-  padding: 0.6rem 1.2rem;
-  font-size: 0.88rem;
 }
 
 .supply-summary {
@@ -862,9 +857,9 @@ ul { list-style: none; padding: 0; }
   gap: 1rem;
   background: #fff;
   border: 1px solid var(--warm-150);
-  border-radius: var(--radius);
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(15, 43, 70, 0.08);
   padding: 1.2rem 1.2rem;
-  box-shadow: var(--shadow-card);
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 .supply-summary__card:hover {
@@ -964,10 +959,10 @@ ul { list-style: none; padding: 0; }
 .supply-table-wrap {
   background: #fff;
   border: 1px solid var(--warm-150);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
   margin-bottom: 2rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(15, 43, 70, 0.08);
+  overflow: hidden;
 }
 .supply-table {
   width: 100%;
@@ -1284,4 +1279,610 @@ ul { list-style: none; padding: 0; }
   .supply-table td:nth-child(6),
   .supply-table th:nth-child(7),
   .supply-table td:nth-child(7) { display: none; }
+}
+
+
+/* ============================================================
+   UMEED SIGNUP PAGE
+   ============================================================ */
+
+.signup-page {
+    min-height: 100vh;
+    background: #eef2f6;
+    font-family: "Source Sans 3", sans-serif;
+    color: #172b45;
+}
+
+.signup-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 42px 48px;
+    box-shadow: 0 20px 60px rgba(20, 48, 80, 0.12);
+}
+
+
+/* Logo */
+
+.signup-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 34px;
+}
+
+.signup-logo img {
+    width: 48px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.signup-logo strong {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #0d477f;
+}
+
+.signup-logo span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #718096;
+}
+
+
+/* Heading */
+
+.signup-heading {
+    margin-bottom: 28px;
+}
+
+.signup-heading h1 {
+    margin: 0 0 10px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #172b45;
+}
+
+.signup-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* Form */
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #253b53;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172b45;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #0d477f;
+    box-shadow: 0 0 0 3px rgba(13, 71, 127, 0.10);
+}
+
+
+/* Errors */
+
+.form-error,
+.field-error {
+    color: #c0392b;
+    font-size: 13px;
+}
+
+.form-error {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #fff1f0;
+}
+
+
+/* Button */
+
+.signup-button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #102f50;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+.signup-button:hover {
+    background: #0d477f;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(16, 47, 80, 0.20);
+}
+
+
+/* Sign in */
+
+.signup-login {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.signup-login a {
+    color: #0d477f;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.signup-login a:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .signup-container {
+        padding: 30px 16px;
+    }
+
+    .signup-card {
+        padding: 30px 24px;
+        border-radius: 18px;
+    }
+
+    .signup-heading h1 {
+        font-size: 25px;
+    }
+}
+
+/* ============================================================
+   UMEED LOGIN PAGE
+   ============================================================ */
+
+.login-page {
+    min-height: 100vh;
+    background: #eef2f6;
+    font-family: "Source Sans 3", sans-serif;
+    color: #172b45;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 44px 48px;
+    box-shadow: 0 20px 60px rgba(20, 48, 80, 0.12);
+}
+
+
+/* Logo */
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.login-logo img {
+    width: 48px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.login-logo strong {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #0d477f;
+}
+
+.login-logo span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #718096;
+}
+
+
+/* Heading */
+
+.login-heading {
+    margin-bottom: 30px;
+}
+
+.login-heading h1 {
+    margin: 0 0 10px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #172b45;
+}
+
+.login-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* Form */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.login-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #253b53;
+}
+
+.login-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172b45;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.login-form input:focus {
+    border-color: #0d477f;
+    box-shadow: 0 0 0 3px rgba(13, 71, 127, 0.10);
+}
+
+
+/* Error */
+
+.login-error {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #fff1f0;
+    color: #c0392b;
+    font-size: 14px;
+}
+
+
+/* Button */
+
+.login-button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #102f50;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+.login-button:hover {
+    background: #0d477f;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(16, 47, 80, 0.20);
+}
+
+
+/* Signup link */
+
+.login-signup {
+    margin: 26px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.login-signup a {
+    color: #0d477f;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-signup a:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .login-container {
+        padding: 30px 16px;
+    }
+
+    .login-card {
+        padding: 30px 24px;
+        border-radius: 18px;
+    }
+
+    .login-heading h1 {
+        font-size: 25px;
+    }
+}
+
+/* ============================================================
+   UMEED PROFILE PAGE
+   ============================================================ */
+
+.profile-page {
+    min-height: 100vh;
+    background: #eef2f6;
+    font-family: "Source Sans 3", sans-serif;
+    color: #172b45;
+}
+
+.profile-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 44px 48px;
+    box-shadow: 0 20px 60px rgba(20, 48, 80, 0.12);
+}
+
+
+/* Logo */
+
+.profile-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.profile-logo img {
+    width: 48px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.profile-logo strong {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #0d477f;
+}
+
+.profile-logo span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #718096;
+}
+
+
+/* Heading */
+
+.profile-heading {
+    margin-bottom: 28px;
+}
+
+.profile-heading h1 {
+    margin: 0 0 8px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #172b45;
+}
+
+.profile-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+}
+
+
+/* Information */
+
+.profile-info {
+    border-top: 1px solid #e2e8f0;
+}
+
+.profile-field {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #718096;
+}
+
+.profile-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #172b45;
+    text-align: right;
+}
+
+
+/* Buttons */
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.profile-home-button,
+.profile-logout-button {
+    flex: 1;
+    padding: 13px 18px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile-home-button {
+    background: #102f50;
+    color: #ffffff;
+}
+
+.profile-home-button:hover {
+    background: #0d477f;
+}
+
+.profile-logout-button {
+    border: 1px solid #cbd5e1;
+    color: #172b45;
+    background: #ffffff;
+}
+
+.profile-logout-button:hover {
+    background: #f1f5f9;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .profile-container {
+        padding: 30px 16px;
+    }
+
+    .profile-card {
+        padding: 30px 24px;
+        border-radius: 18px;
+    }
+
+    .profile-heading h1 {
+        font-size: 25px;
+    }
+
+    .profile-field {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .profile-value {
+        text-align: left;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+}
+
+.nav__welcome {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #172b45;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.nav__welcome:hover {
+    color: #0d477f;
 }

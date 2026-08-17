@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 
 class DisasterEvent(models.Model):
@@ -66,3 +67,30 @@ class Region(models.Model):
 
     def __str__(self):
         return f"{self.name}, {self.state}"
+
+class UserProfile(models.Model):
+    ORGANIZATION_TYPES = [
+        ("RESCUE_AGENCY", "Rescue Agency"),
+        ("RELIEF_NGO", "Relief NGO"),
+        ("VOLUNTEER", "Volunteer"),
+        ("GOVERNMENT", "Government Agency"),
+        ("OTHER", "Other"),
+    ]
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="profile"
+    )
+
+    full_name = models.CharField(max_length=150)
+
+    organization = models.CharField(max_length=200)
+
+    organization_type = models.CharField(
+        max_length=30,
+        choices=ORGANIZATION_TYPES
+    )
+
+    def __str__(self):
+        return self.user.username

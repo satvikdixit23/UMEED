@@ -17,41 +17,85 @@
   <!-- Navbar -->
   <header class="nav" id="navbar">
     <div class="shell nav__inner">
-      <a href="{% url 'home' %}" class="logo" aria-label="UMEED home">
-        <span class="logo__mark" aria-hidden="true">
-          <img src="{% static 'portal/umeed-mark.png' %}" alt="" width="42" height="40" />
-        </span>
-        <span class="logo__text">
-          <strong>UMEED</strong>
-          <em>Emergency Response Network</em>
-        </span>
-      </a>
 
-      <nav class="nav__links" aria-label="Primary">
-        <a href="{% url 'home' %}" class="nav__link">Dashboard</a>
-        <a href="{% url 'resources' %}" class="nav__link nav__link--active">Resources</a>
-        <a href="{% url 'home' %}#involve" class="nav__link">Contact</a>
-      </nav>
+        <!-- UMEED Logo -->
+        <a href="{% url 'home' %}" class="logo" aria-label="UMEED home">
 
-      <div class="nav__actions">
-        <a href="{% url 'home' %}#contact" class="nav__signin">Sign In</a>
-        <a href="{% url 'home' %}#involve" class="btn btn-dark nav__cta">Sign Up</a>
-        <button class="nav__burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
+            <span class="logo__mark" aria-hidden="true">
+                <img
+                    src="{% static 'portal/umeed-mark.png' %}"
+                    alt=""
+                    width="42"
+                    height="40"
+                />
+            </span>
+
+            <span class="logo__text">
+                <strong>UMEED</strong>
+                <em>Emergency Response Network</em>
+            </span>
+
+        </a>
+
+        <!-- Supply Page Navigation -->
+        <nav class="nav__links" aria-label="Supply Management">
+
+            <a href="{% url 'home' %}" class="nav__link">
+                Dashboard
+            </a>
+
+            <a href="{% url 'profile' %}" class="nav__link">
+                Profile
+            </a>
+
+            <a href="{% url 'logout' %}" class="btn btn-dark nav__cta">
+                Logout
+            </a>
+
+        </nav>
+
+        <!-- Mobile menu -->
+        <button
+            class="nav__burger"
+            id="burgerBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
         </button>
-      </div>
+
     </div>
 
+    <!-- Mobile drawer -->
     <div class="nav__drawer" id="drawer">
-      <a href="{% url 'home' %}">Dashboard</a>
-      <a href="{% url 'resources' %}">Resources</a>
-      <a href="{% url 'home' %}#involve">Contact</a>
-      <a href="{% url 'home' %}#involve" class="btn btn-dark">Sign Up</a>
+
+        <a href="{% url 'home' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'profile' %}">
+            Profile
+        </a>
+
+        <a href="{% url 'logout' %}" class="btn btn-dark">
+            Logout
+        </a>
+
     </div>
+
     <div class="nav__scrim" id="scrim"></div>
-  </header>
+</header>
 
   <!-- Supply Management Page -->
   <section class="supply-page" id="supplyApp">
@@ -66,12 +110,6 @@
             Track, allocate and replenish relief supplies across all warehouses.
           </p>
         </div>
-        <a href="{% url 'home' %}" class="btn btn-ghost supply-back">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-          Dashboard
-        </a>
       </div>
 
       <!-- Summary Cards (populated by JS) -->

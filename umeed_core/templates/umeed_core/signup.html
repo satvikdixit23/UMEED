@@ -1,0 +1,173 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up — UMEED</title>
+
+    <link rel="stylesheet" href="{% static 'portal/styles.css' %}">
+</head>
+
+<body class="signup-page">
+
+    <main class="signup-container">
+
+        <div class="signup-card">
+
+            <!-- Logo -->
+            <div class="signup-logo">
+                <img
+                    src="{% static 'portal/umeed-mark.png' %}"
+                    alt="UMEED"
+                >
+
+                <div>
+                    <strong>UMEED</strong>
+                    <span>Emergency Response Network</span>
+                </div>
+            </div>
+
+
+            <!-- Heading -->
+            <div class="signup-heading">
+                <h1>Create your UMEED account</h1>
+
+                <p>
+                    Join the emergency response network and help coordinate
+                    disaster relief efforts.
+                </p>
+            </div>
+
+
+            <!-- Signup Form -->
+            <form method="POST" class="signup-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-error">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="{{ form.full_name.id_for_label }}">
+                        Full Name
+                    </label>
+
+                    {{ form.full_name }}
+
+                    {% for error in form.full_name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">
+                        Email Address
+                    </label>
+
+                    {{ form.email }}
+
+                    {% for error in form.email.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username
+                    </label>
+
+                    {{ form.username }}
+
+                    {% for error in form.username.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <!-- Organization -->
+                <div class="form-group">
+                    <label for="{{ form.organization.id_for_label }}">
+                        Organization
+                    </label>
+
+                    {{ form.organization }}
+
+                    {% for error in form.organization.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <!-- Organization Type -->
+                <div class="form-group">
+                    <label for="{{ form.organization_type.id_for_label }}">
+                        Organization Type
+                    </label>
+
+                    {{ form.organization_type }}
+
+                    {% for error in form.organization_type.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
+
+                    {{ form.password }}
+
+                    {% for error in form.password.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="{{ form.password_confirm.id_for_label }}">
+                        Confirm Password
+                    </label>
+
+                    {{ form.password_confirm }}
+
+                    {% for error in form.password_confirm.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <button type="submit" class="signup-button">
+                    Create UMEED Account
+                </button>
+
+            </form>
+
+
+            <!-- Login -->
+            <p class="signup-login">
+                Already have an account?
+                <a href="/login/">Sign In</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Profile — UMEED</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'portal/styles.css' %}"
+    >
+</head>
+
+<body class="profile-page">
+
+    <main class="profile-container">
+
+        <div class="profile-card">
+
+            <!-- Logo -->
+            <div class="profile-logo">
+
+                <img
+                    src="{% static 'portal/umeed-mark.png' %}"
+                    alt="UMEED"
+                >
+
+                <div>
+                    <strong>UMEED</strong>
+                    <span>Emergency Response Network</span>
+                </div>
+
+            </div>
+
+
+            <!-- Heading -->
+            <div class="profile-heading">
+
+                <h1>My Profile</h1>
+
+                <p>
+                    Your UMEED account information
+                </p>
+
+            </div>
+
+
+            <!-- Profile information -->
+            <div class="profile-info">
+
+                <div class="profile-field">
+
+                    <span class="profile-label">
+                        Full Name
+                    </span>
+
+                    <span class="profile-value">
+                        {{ user.profile.full_name }}
+                    </span>
+
+                </div>
+
+
+                <div class="profile-field">
+
+                    <span class="profile-label">
+                        Username
+                    </span>
+
+                    <span class="profile-value">
+                        {{ user.username }}
+                    </span>
+
+                </div>
+
+
+                <div class="profile-field">
+
+                    <span class="profile-label">
+                        Email Address
+                    </span>
+
+                    <span class="profile-value">
+                        {{ user.email }}
+                    </span>
+
+                </div>
+
+
+                <div class="profile-field">
+
+                    <span class="profile-label">
+                        Organization
+                    </span>
+
+                    <span class="profile-value">
+                        {{ user.profile.organization }}
+                    </span>
+
+                </div>
+
+
+                <div class="profile-field">
+
+                    <span class="profile-label">
+                        Organization Type
+                    </span>
+
+                    <span class="profile-value">
+                        {{ user.profile.get_organization_type_display }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="profile-actions">
+
+                <a
+                    href="{% url 'home' %}"
+                    class="profile-home-button"
+                >
+                    Back to UMEED
+                </a>
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="profile-logout-button"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

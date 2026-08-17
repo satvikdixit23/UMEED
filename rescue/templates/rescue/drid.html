@@ -8,27 +8,44 @@
   <title>UMEED | DRID Generation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="{% static 'rescue/drid.css' %}" />
 </head>
 <body>
-  <header class="navbar">
-    <a class="brand" href="#" aria-label="UMEED">
-      <span class="brand-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
-      <span>UMEED<small>DISASTER MANAGEMENT SYSTEM</small></span>
-    </a>
-    <div class="nav-tools">
-      <div class="clock-wrap">
-        <span id="currentDate"></span>
-        <strong id="liveClock"></strong>
-      </div>
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-    </div>
-  </header>
+ <header class="drid-navbar">
+    <div class="drid-nav-inner">
 
+        <a href="{% url 'home' %}" class="drid-brand">
+            <img
+                src="{% static 'portal/umeed-mark.png' %}"
+                alt="UMEED"
+                width="42"
+                height="40"
+            />
+
+            <span class="drid-brand-text">
+                <strong>UMEED</strong>
+                <small>Emergency Response Network</small>
+            </span>
+        </a>
+
+        <div class="drid-nav-right">
+
+            <span class="drid-page-label">
+                <i class="fa-solid fa-id-card"></i>
+                Rescue ID
+            </span>
+
+            <a href="{% url 'home' %}" class="btn btn-dark nav__cta">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to UMEED
+            </a>
+
+        </div>
+
+    </div>
+</header>
   <main>
     <section id="rescue" class="rescue-section">
       <div class="container">
@@ -65,7 +82,6 @@
                 <span class="field-label"><i class="fa-solid fa-venus-mars"></i> Gender <b>*</b></span>
                 <select id="gender">
                   <option value="">Select gender</option>
-                  <option value="">Select Gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                   <option value="Other">Other</option>
